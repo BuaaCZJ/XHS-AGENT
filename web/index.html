@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小红书口播文案 Agent</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <div class="intro">
+          <p class="eyebrow">RedBook Agent</p>
+          <h1>书籍口播文案生成器</h1>
+        </div>
+
+        <form id="generate-form" class="form">
+          <label for="book-name">书名</label>
+          <div class="input-row">
+            <input id="book-name" name="book_name" placeholder="例如：被讨厌的勇气" autocomplete="off" />
+            <button id="submit-button" type="submit">生成</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="results">
+        <article class="output">
+          <div class="output-head">
+            <span>Agent 1</span>
+            <h2>书籍核心内容</h2>
+          </div>
+          <pre id="research-output">等待输入书名。</pre>
+        </article>
+
+        <article class="output primary">
+          <div class="output-head">
+            <span>Agent 2</span>
+            <h2>爆款口播文案</h2>
+          </div>
+          <pre id="script-output">生成后会显示完整口播稿。</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
