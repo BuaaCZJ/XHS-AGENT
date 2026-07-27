@@ -30,21 +30,55 @@ class RedBookHandler(BaseHTTPRequestHandler):
         self.send_error(404, "Not found")
 
     def do_POST(self) -> None:
-        if urlparse(self.path).path != "/api/generate":
+        path = urlparse(self.path).path
+        if path not in {"/api/research", "/api/script"}:
             self.send_error(404, "Not found")
             return
 
         try:
             payload = self._read_json()
-            book_name = str(payload.get("book_name", "")).strip()
-            if not book_name:
-                self._send_json({"error": "请输入书名。"}, status=400)
-                return
-
             config = get_config()
             llm = LLMClient(api_key=str(config["api_key"]), model=str(config["model"]))
-            result = RedBookAgentSystem(llm).run(book_name)
-            self._send_json({"research": result.research, "script": result.script})
+            agent_system = RedBookAgentSystem(llm)
+
+            if path == "/api/research":
+                book_name = str(payload.get("book_name", "")).strip()
+                if not book_name:
+                    self._send_json({"error": "请输入书名。"}, status=400)
+                    return
+                research = agent_system.research_book(book_name)
+                self._send_json({"research": research})
+                return
+
+            script_input = {
+                "book_name": str(payload.get("book_name", "")).strip(),
+                "pain_points": str(payload.get("pain_points", "")).strip(),
+                "opening_type": str(payload.get("opening_type", "")).strip(),
+                "core_ideas": str(payload.get("core_ideas", "")).strip(),
+                "practice_methods": str(payload.get("practice_methods", "")).strip(),
+            }
+            missing = [
+                label
+                for key, label in {
+                    "book_name": "书名",
+                    "pain_points": "用户痛点",
+                    "opening_type": "开头类型",
+                    "core_ideas": "书籍核心观点",
+                    "practice_methods": "实践方法",
+                }.items()
+                if not script_input[key]
+            ]
+            if missing:
+                self._send_json({"error": f"请填写：{'、'.join(missing)}。"}, status=400)
+                return
+            result = agent_system.generate_script(**script_input)
+            self._send_json(
+                {
+                    "planning": result.planning,
+                    "script": result.script,
+                    "packaging": result.packaging,
+                }
+            )
         except LLMError as exc:
             self._send_json({"error": str(exc)}, status=502)
         except json.JSONDecodeError:

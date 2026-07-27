@@ -14,13 +14,52 @@
           <h1>书籍口播文案生成器</h1>
         </div>
 
-        <form id="generate-form" class="form">
-          <label for="book-name">书名</label>
-          <div class="input-row">
-            <input id="book-name" name="book_name" placeholder="例如：被讨厌的勇气" autocomplete="off" />
-            <button id="submit-button" type="submit">生成</button>
-          </div>
-        </form>
+        <div class="forms">
+          <form id="research-form" class="form">
+            <label for="book-name">书名</label>
+            <div class="input-row">
+              <input id="book-name" name="book_name" placeholder="例如：被讨厌的勇气" autocomplete="off" />
+              <button id="research-button" type="submit">查询</button>
+            </div>
+          </form>
+
+          <form id="script-form" class="form">
+            <div class="script-grid">
+              <label for="script-book-name">
+                书名
+                <input id="script-book-name" name="book_name" placeholder="例如：被讨厌的勇气" autocomplete="off" />
+              </label>
+
+              <label for="opening-type">
+                开头类型
+                <select id="opening-type" name="opening_type">
+                  <option value="提问型">提问型</option>
+                  <option value="观点型">观点型</option>
+                  <option value="陈述型">陈述型</option>
+                  <option value="痛点型">痛点型</option>
+                  <option value="故事型">故事型</option>
+                </select>
+              </label>
+            </div>
+
+            <label for="pain-points">
+              用户痛点
+              <textarea id="pain-points" name="pain_points" rows="3" placeholder="例如：想改变但坚持不下去，总觉得自己意志力不够。"></textarea>
+            </label>
+
+            <label for="core-ideas">
+              书籍核心观点
+              <textarea id="core-ideas" name="core_ideas" rows="4" placeholder="填写你希望文案重点展开的书中观点，可以直接复制 Agent 1 的部分结果再手动修改。"></textarea>
+            </label>
+
+            <label for="practice-methods">
+              实践方法
+              <textarea id="practice-methods" name="practice_methods" rows="4" placeholder="填写可以落地执行的方法、步骤、练习或你自己的经验。"></textarea>
+            </label>
+
+            <button id="script-button" type="submit">生成文案</button>
+          </form>
+        </div>
 
         <p id="status" class="status" aria-live="polite"></p>
       </section>
@@ -28,18 +67,34 @@
       <section class="results">
         <article class="output">
           <div class="output-head">
-            <span>Agent 1</span>
+            <span>Book Agent</span>
             <h2>书籍核心内容</h2>
           </div>
           <pre id="research-output">等待输入书名。</pre>
         </article>
 
+        <article class="output">
+          <div class="output-head">
+            <span>Agent 1</span>
+            <h2>内容规划</h2>
+          </div>
+          <pre id="planning-output">生成文案时会先输出内容结构规划。</pre>
+        </article>
+
         <article class="output primary">
           <div class="output-head">
             <span>Agent 2</span>
-            <h2>爆款口播文案</h2>
+            <h2>口播稿</h2>
           </div>
-          <pre id="script-output">生成后会显示完整口播稿。</pre>
+          <pre id="script-output">填写书名、痛点、开头类型、核心观点和实践方法后生成完整口播稿。</pre>
+        </article>
+
+        <article class="output">
+          <div class="output-head">
+            <span>Agent 3</span>
+            <h2>标题与封面</h2>
+          </div>
+          <pre id="packaging-output">口播稿生成后会输出标题和封面短句。</pre>
         </article>
       </section>
     </main>
